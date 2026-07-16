@@ -72,6 +72,7 @@ src/
 
 `src/lib/data-access-products.ts` hits:
 
+- `GET /api/title` → `{ title: string }`
 - `GET /api/products` → `Product[]`
 - `GET /api/products/:id` → `Product` (or `404`)
 

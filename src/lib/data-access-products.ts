@@ -10,7 +10,18 @@ export interface Product {
   originalPrice?: number;
 }
 
+export interface TitleResponse {
+  title: string;
+}
+
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+export async function getTitle(): Promise<string> {
+  const res = await fetch(`${API_BASE}/api/title`);
+  if (!res.ok) throw new Error('Failed to fetch application title');
+  const { title } = (await res.json()) as TitleResponse;
+  return title;
+}
 
 export async function getProducts(): Promise<Product[]> {
   const res = await fetch(`${API_BASE}/api/products`);
