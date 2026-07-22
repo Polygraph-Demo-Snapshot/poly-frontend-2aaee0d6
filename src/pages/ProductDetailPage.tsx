@@ -79,6 +79,7 @@ export function ProductDetailPage() {
   const productDetailData = {
     id: product.id.toString(),
     name: product.name,
+    title: product.title,
     price: product.price,
     originalPrice: product.originalPrice,
     description: `Experience the excellence of ${product.name}. This premium ${(

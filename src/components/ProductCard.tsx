@@ -12,6 +12,7 @@ import { Heart, ShoppingCart } from 'lucide-react';
 export interface ProductCardProps {
   id: number;
   name: string;
+  title: string;
   price: number;
   originalPrice?: number;
   rating?: number;
@@ -22,6 +23,7 @@ export interface ProductCardProps {
 const ProductCard: React.FC<ProductCardProps> = ({
   id,
   name,
+  title,
   price,
   originalPrice,
   rating = 0,
@@ -51,10 +53,16 @@ const ProductCard: React.FC<ProductCardProps> = ({
       <div className="p-4">
         <span className="text-sm text-gray-500">{category}</span>
         <Link to={`/product/${id}`} className="block">
-          <h3 className="font-semibold text-gray-800 mt-1 hover:text-indigo-600">
-            {name}
+          <h3
+            className="font-semibold text-gray-800 mt-1 hover:text-indigo-600"
+            data-testid="product-title"
+          >
+            {title}
           </h3>
         </Link>
+        <p className="text-sm text-gray-600" data-testid="product-name">
+          {name}
+        </p>
 
         <Rating value={rating} size="sm" className="mt-1" />
 

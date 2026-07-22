@@ -6,6 +6,7 @@ interface ProductDetailProps {
   product: {
     id: string;
     name: string;
+    title: string;
     price: number;
     originalPrice?: number;
     description: string;
@@ -63,10 +64,13 @@ export function ProductDetail({ product }: ProductDetailProps) {
           <div>
             <h1
               className="text-3xl font-bold text-gray-900"
-              data-testid="product-name"
+              data-testid="product-title"
             >
-              {product.name}
+              {product.title}
             </h1>
+            <p className="mt-1 text-gray-600" data-testid="product-name">
+              {product.name}
+            </p>
 
             {/* Rating */}
             <Rating
